@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f9f8f6;
+  --foreground: #141414;
+  --muted: #6b6b6b;
+  --border: #e4e2de;
+  --gold: #b8892a;
+  --gold-light: #e9c98a;
+
+  /* Brand orange — keep in sync with app/lib/brandColors.ts */
+  --brand-orange-deep: #c24607;
+  --brand-orange-warm: #d66f2a;
+  --brand-orange-rich: #bb2d07;
+  --brand-orange-highlight: #ffdcbe;
+  /* Particle / glow surfaces — includes highlight shimmer */
+  --brand-orange-gradient: linear-gradient(
+    110deg,
+    var(--brand-orange-deep) 0%,
+    var(--brand-orange-warm) 32%,
+    var(--brand-orange-highlight) 48%,
+    var(--brand-orange-warm) 62%,
+    var(--brand-orange-rich) 100%
+  );
+  /* Serif accent words — rich orange only, mapped to each word */
+  --brand-orange-text-gradient: linear-gradient(
+    135deg,
+    var(--brand-orange-warm) 0%,
+    var(--brand-orange-deep) 46%,
+    var(--brand-orange-rich) 100%
+  );
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-accent {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Serif accent words — particle orange palette, clipped per word */
+.text-gradient-brand,
+.text-gradient-aqua {
+  display: inline-block;
+  background-image: var(--brand-orange-text-gradient);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.serif-gradient {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  display: inline-block;
+  background-image: var(--brand-orange-text-gradient);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
